@@ -2230,10 +2230,7 @@ def _nan_policy(arr, nan_policy='raise', handle_inf=True):
             return arr[mask]
     if nan_policy == 'raise':
         try:
-            # Calling np.sum to avoid creating a huge array into memory
-            # e.g. np.isnan(a).any()
-            with np.errstate(invalid='ignore'):
-                contains_nan = handler_func(np.sum(arr))
+            pass
         except TypeError:
             # If the check cannot be properly performed we fallback to omiting
             # nan values and raising a warning. This can happen when attempting to
