@@ -1404,11 +1404,8 @@ class ModelResult(Minimizer):
              the estimated model value for each component of the model.
 
         """
-        userkws = self.userkws.copy()
-        userkws.update(kwargs)
-        if params is None:
-            params = self.params
-        return self.model.eval_components(params=params, **userkws)
+        """TODO: Implement this function"""
+        pass
 
     def eval_uncertainty(self, params=None, sigma=1, **kwargs):
         """Evaluate the uncertainty of the *model function*.

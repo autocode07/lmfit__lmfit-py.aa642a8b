@@ -687,14 +687,6 @@ class Minimizer(object):
                 self.reduce_fcn = reduce_chisquare
         return result
 
-    def unprepare_fit(self):
-        """Clean fit state, so that subsequent fits need to call prepare_fit().
-
-        removes AST compilations of constraint expressions.
-
-        """
-        pass
-
     def _calculate_covariance_matrix(self, fvars):
         """Calculate the covariance matrix.
 
@@ -1940,93 +1932,6 @@ class Minimizer(object):
                 self._calculate_uncertainties_correlations()
 
         return result
-
-    def minimize(self, method='leastsq', params=None, **kws):
-        """Perform the minimization.
-
-        Parameters
-        ----------
-        method : str, optional
-            Name of the fitting method to use. Valid values are:
-
-            - `'leastsq'`: Levenberg-Marquardt (default)
-            - `'least_squares'`: Least-Squares minimization, using Trust Region Reflective method
-            - `'differential_evolution'`: differential evolution
-            - `'brute'`: brute force method
-            - `'basinhopping'`: basinhopping
-            - `'ampgo'`: Adaptive Memory Programming for Global Optimization
-            - '`nelder`': Nelder-Mead
-            - `'lbfgsb'`: L-BFGS-B
-            - `'powell'`: Powell
-            - `'cg'`: Conjugate-Gradient
-            - `'newton'`: Newton-CG
-            - `'cobyla'`: Cobyla
-            - `'bfgs'`: BFGS
-            - `'tnc'`: Truncated Newton
-            - `'trust-ncg'`: Newton-CG trust-region
-            - `'trust-exact'`: nearly exact trust-region (SciPy >= 1.0)
-            - `'trust-krylov'`: Newton GLTR trust-region (SciPy >= 1.0)
-            - `'trust-constr'`: trust-region for constrained optimization (SciPy >= 1.1)
-            - `'dogleg'`: Dog-leg trust-region
-            - `'slsqp'`: Sequential Linear Squares Programming
-            - `'emcee'`: Maximum likelihood via Monte-Carlo Markov Chain
-            - `'shgo'`: Simplicial Homology Global Optimization
-
-            In most cases, these methods wrap and use the method with the
-            same name from `scipy.optimize`, or use
-            `scipy.optimize.minimize` with the same `method` argument.
-            Thus '`leastsq`' will use `scipy.optimize.leastsq`, while
-            '`powell`' will use `scipy.optimize.minimizer(...,
-            method='powell')`
-
-            For more details on the fitting methods please refer to the
-            `SciPy docs <https://docs.scipy.org/doc/scipy/reference/optimize.html>`__.
-
-        params : :class:`~lmfit.parameter.Parameters`, optional
-            Parameters of the model to use as starting values.
-
-        **kws : optional
-            Additional arguments are passed to the underlying minimization
-            method.
-
-        Returns
-        -------
-        :class:`MinimizerResult`
-            Object containing the optimized parameter and several
-            goodness-of-fit statistics.
-
-
-        .. versionchanged:: 0.9.0
-           Return value changed to :class:`MinimizerResult`.
-
-        """
-        function = self.leastsq
-        kwargs = {'params': params}
-        kwargs.update(self.kws)
-        kwargs.update(kws)
-
-        user_method = method.lower()
-        if user_method.startswith('leasts'):
-            function = self.leastsq
-        elif user_method.startswith('least_s'):
-            function = self.least_squares
-        elif user_method == 'brute':
-            function = self.brute
-        elif user_method == 'basinhopping':
-            function = self.basinhopping
-        elif user_method == 'ampgo':
-            function = self.ampgo
-        elif user_method == 'emcee':
-            function = self.emcee
-        elif user_method == 'shgo':
-            function = self.shgo
-        else:
-            function = self.scalar_minimize
-            for key, val in SCALAR_METHODS.items():
-                if (key.lower().startswith(user_method) or
-                        val.lower().startswith(user_method)):
-                    kwargs['method'] = val
-        return function(**kwargs)
 
 
 def _lnprior(theta, bounds):
